@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaya Foods — Figma Design Brief</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@400;500;700&family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E63946;
+            --navy: #1D2D44;
+            --green: #2D6A4F;
+            --gold: #F4D03F;
+            --cream: #FFF8E7;
+            --dark: #0a0f18;
+            --white: #FFFFFF;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-600: #6c757d;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', 'Heebo', sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+            line-height: 1.7;
+            direction: rtl;
+        }
+
+        /* ─── COVER ─── */
+        .cover {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--navy) 0%, #0d1a2d 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(0 0, 100% 0, 100% 92%, 50% 100%, 0 92%);
+        }
+        .cover::before {
+            content: 'GAYA';
+            position: absolute;
+            font-family: 'Playfair Display', serif;
+            font-size: 30vw;
+            font-weight: 900;
+            color: rgba(255,255,255,0.02);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            letter-spacing: 20px;
+        }
+        .cover .badge {
+            display: inline-block;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            padding: 8px 24px;
+            border-radius: 30px;
+            margin-bottom: 30px;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .cover h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            color: var(--white);
+            font-weight: 900;
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+        .cover h1 em {
+            color: var(--gold);
+            font-style: italic;
+        }
+        .cover .subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 10px;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .cover .version {
+            font-size: 14px;
+            color: rgba(255,255,255,0.3);
+            margin-top: 40px;
+        }
+
+        /* ─── LAYOUT ─── */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* ─── SECTION HEADERS ─── */
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--red);
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--navy);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+        .section-desc {
+            font-size: 16px;
+            color: var(--gray-600);
+            max-width: 700px;
+            margin-bottom: 48px;
+            line-height: 1.8;
+        }
+
+        /* ─── DIVIDER ─── */
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--red);
+            margin: 40px 0;
+        }
+
+        /* ─── COLOR SWATCHES ─── */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            margin: 32px 0;
+        }
+        .color-card {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            background: white;
+        }
+        .color-swatch {
+            height: 120px;
+            display: flex;
+            align-items: flex-end;
+            padding: 12px 16px;
+        }
+        .color-swatch span {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.9);
+            color: var(--navy);
+        }
+        .color-info {
+            padding: 16px;
+        }
+        .color-info h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .color-info p {
+            font-size: 13px;
+            color: var(--gray-600);
+        }
+
+        /* ─── TYPOGRAPHY SAMPLES ─── */
+        .type-sample {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            margin: 24px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        .type-sample .font-name {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 16px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+        }
+        .type-sample .preview-playfair {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--navy);
+            margin-bottom: 8px;
+            line-height: 1.1;
+        }
+        .type-sample .preview-dm {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 18px;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+        .type-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--gray-200);
+        }
+        .type-spec {
+            font-size: 13px;
+            color: var(--gray-600);
+        }
+        .type-spec strong {
+            color: var(--navy);
+        }
+
+        /* ─── SPEC TABLE ─── */
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        .spec-table th {
+            background: var(--navy);
+            color: white;
+            padding: 16px 20px;
+            text-align: right;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .spec-table td {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--gray-200);
+            font-size: 14px;
+            vertical-align: top;
+        }
+        .spec-table tr:last-child td { border-bottom: none; }
+        .spec-table tr:hover td { background: rgba(244, 208, 63, 0.05); }
+        .spec-table code {
+            background: var(--gray-100);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: var(--red);
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+
+        /* ─── WIREFRAME BLOCKS ─── */
+        .wireframe-block {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            margin: 24px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            position: relative;
+            border-right: 4px solid var(--red);
+        }
+        .wireframe-block h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+        .wireframe-block .block-tag {
+            display: inline-block;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: white;
+            background: var(--red);
+            padding: 4px 12px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+        }
+        .wireframe-block .block-tag.green { background: var(--green); }
+        .wireframe-block .block-tag.navy { background: var(--navy); }
+        .wireframe-block .block-tag.gold { background: var(--gold); color: var(--navy); }
+        .wireframe-block p, .wireframe-block li {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.9;
+        }
+        .wireframe-block ul {
+            padding-right: 20px;
+            margin: 12px 0;
+        }
+        .wireframe-block li { margin-bottom: 6px; }
+
+        /* ─── CSS CODE BLOCKS ─── */
+        .code-block {
+            background: var(--dark);
+            color: #a8dadc;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 16px 0;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 13px;
+            line-height: 1.8;
+            direction: ltr;
+            text-align: left;
+            overflow-x: auto;
+        }
+        .code-block .comment { color: #6c757d; }
+        .code-block .prop { color: #a8dadc; }
+        .code-block .val { color: var(--gold); }
+        .code-block .sel { color: var(--red); }
+
+        /* ─── VISUAL DEMO STRIPS ─── */
+        .demo-strip {
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 24px 0;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+        }
+
+        .demo-chevron {
+            height: 300px;
+            background: linear-gradient(135deg, var(--navy), #0d1a2d);
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        .demo-chevron h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 900;
+        }
+        .demo-chevron .shadow-text {
+            position: absolute;
+            font-family: 'Playfair Display', serif;
+            font-size: 80px;
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255,255,255,0.08);
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .demo-ticker {
+            background: var(--navy);
+            padding: 16px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .demo-ticker .track {
+            display: inline-block;
+            animation: ticker 20s linear infinite;
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        .demo-ticker .gold-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            margin: 0 24px;
+            vertical-align: middle;
+        }
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .demo-brand-section {
+            height: 400px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 0 60px;
+            color: white;
+        }
+        .demo-brand-section.mytuna { background: linear-gradient(135deg, #0d1a3a, #1a2f52); }
+        .demo-brand-section.lavalle { background: linear-gradient(135deg, #1a3a2a, var(--green)); }
+        .demo-brand-section.desco { background: linear-gradient(135deg, #3a0d0d, var(--red)); }
+        .demo-brand-section .text-side h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+        .demo-brand-section .text-side p {
+            font-size: 14px;
+            opacity: 0.7;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        .demo-brand-section .text-side .tags span {
+            display: inline-block;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-left: 8px;
+            margin-bottom: 8px;
+        }
+        .demo-brand-section .product-side {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .demo-brand-section .product-placeholder {
+            width: 200px;
+            height: 280px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.08);
+            border: 2px dashed rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: rgba(255,255,255,0.4);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .demo-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin: 24px 0;
+        }
+        .demo-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 3px solid transparent;
+            cursor: pointer;
+        }
+        .demo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+            border-top-color: var(--red);
+        }
+        .demo-card .icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px;
+        }
+        .demo-card h4 { font-size: 18px; margin-bottom: 8px; color: var(--navy); }
+        .demo-card p { font-size: 13px; color: var(--gray-600); }
+
+        .demo-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            margin: 24px 0;
+            text-align: center;
+        }
+        .demo-stat .number {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1;
+        }
+        .demo-stat .label {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gray-600);
+            margin-top: 8px;
+        }
+
+        .demo-cert-strip {
+            background: var(--navy);
+            clip-path: polygon(0 15%, 100% 0, 100% 85%, 0 100%);
+            padding: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 48px;
+            margin: 24px 0;
+        }
+        .demo-cert-strip .cert {
+            text-align: center;
+            color: white;
+        }
+        .demo-cert-strip .cert .cert-icon {
+            width: 56px;
+            height: 56px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-size: 20px;
+        }
+        .demo-cert-strip .cert span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        .demo-footer {
+            background: var(--dark);
+            padding: 48px 60px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            border-radius: 16px;
+            margin: 24px 0;
+            color: rgba(255,255,255,0.5);
+            font-size: 13px;
+            direction: ltr;
+            text-align: left;
+        }
+        .demo-footer h5 {
+            color: var(--red);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .demo-footer .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: white;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+        .demo-footer a {
+            display: block;
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            margin-bottom: 8px;
+        }
+
+        /* ─── BUTTONS DEMO ─── */
+        .btn-demo {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            margin-left: 12px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .btn-primary {
+            background: var(--red);
+            color: white;
+        }
+        .btn-primary:hover { background: #c62e3a; transform: translateY(-2px); }
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+        .btn-outline:hover { border-color: white; }
+
+        /* ─── ANNOTATION CALLOUT ─── */
+        .annotation {
+            background: linear-gradient(135deg, #fff3cd, #fff8e7);
+            border-right: 4px solid var(--gold);
+            padding: 20px 24px;
+            border-radius: 0 12px 12px 0;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        .annotation strong { color: var(--navy); }
+        .annotation code {
+            background: rgba(230, 57, 70, 0.1);
+            color: var(--red);
+            padding: 1px 6px;
+            border-radius: 4px;
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+
+        /* ─── PAGE NAV ─── */
+        .page-nav {
+            position: fixed;
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .page-nav a {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--navy);
+            opacity: 0.2;
+            transition: all 0.3s;
+            display: block;
+        }
+        .page-nav a:hover, .page-nav a.active {
+            opacity: 1;
+            background: var(--red);
+            transform: scale(1.4);
+        }
+
+        /* ─── HAMBURGER DEMO ─── */
+        .demo-hamburger {
+            background: var(--red);
+            border-radius: 16px;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            margin: 24px 0;
+            text-align: center;
+        }
+        .demo-hamburger nav a {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 16px;
+            transition: opacity 0.3s;
+        }
+        .demo-hamburger nav a:hover { opacity: 0.6; }
+        .demo-hamburger .social {
+            margin-top: 32px;
+            display: flex;
+            gap: 20px;
+        }
+        .demo-hamburger .social span {
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        /* ─── SCROLL ARROW DEMO ─── */
+        .scroll-arrow {
+            text-align: center;
+            margin: 24px 0;
+        }
+        .scroll-arrow .arrow {
+            display: inline-block;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounce 2s infinite;
+            margin: 0 auto;
+            color: white;
+            font-size: 20px;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 768px) {
+            .cover h1 { font-size: 36px; }
+            .section-title { font-size: 28px; }
+            .demo-brand-section { grid-template-columns: 1fr; height: auto; padding: 40px 24px; }
+            .demo-cards { grid-template-columns: 1fr; }
+            .demo-stats { grid-template-columns: repeat(2, 1fr); }
+            .demo-footer { grid-template-columns: 1fr; }
+            .demo-cert-strip { flex-direction: column; }
+            .page-nav { display: none; }
+        }
+
+        /* ─── PRINT ─── */
+        @media print {
+            .cover { min-height: auto; padding: 40px; clip-path: none; }
+            section { page-break-inside: avoid; }
+            .page-nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- COVER -->
+<!-- ═══════════════════════════════════════ -->
+<div class="cover">
+    <div class="badge">DESIGN BRIEF &mdash; MARCH 2026</div>
+    <h1>Gaya Foods <em>Website</em></h1>
+    <p class="subtitle">Figma Design Brief &mdash; Inspired by BumbleBee.com</p>
+    <p class="subtitle" style="font-size: 15px; opacity: 0.4;">Prepared for: Designer / Figma Team</p>
+    <div class="version">v1.0 &middot; 15.03.2026 &middot; Gaya Foods Ltd</div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- TOC -->
+<!-- ═══════════════════════════════════════ -->
+<section style="padding-top: 120px;">
+    <div class="container">
+        <div class="section-label">TABLE OF CONTENTS</div>
+        <h2 class="section-title">תוכן עניינים</h2>
+        <div class="divider"></div>
+        <table class="spec-table" style="max-width: 700px;">
+            <tr><td style="font-weight:700;">01</td><td>Brand Overview &mdash; סקירת מותג</td></tr>
+            <tr><td style="font-weight:700;">02</td><td>Color System &mdash; פלטת צבעים</td></tr>
+            <tr><td style="font-weight:700;">03</td><td>Typography &mdash; טיפוגרפיה</td></tr>
+            <tr><td style="font-weight:700;">04</td><td>Design DNA &mdash; עקרונות עיצוב (BumbleBee)</td></tr>
+            <tr><td style="font-weight:700;">05</td><td>Homepage &mdash; עמוד בית (Section-by-Section)</td></tr>
+            <tr><td style="font-weight:700;">06</td><td>Inner Pages &mdash; עמודים פנימיים</td></tr>
+            <tr><td style="font-weight:700;">07</td><td>Components Library &mdash; ספריית רכיבים</td></tr>
+            <tr><td style="font-weight:700;">08</td><td>Responsive &amp; Interactions &mdash; רספונסיב ואנימציות</td></tr>
+            <tr><td style="font-weight:700;">09</td><td>Asset Checklist &mdash; רשימת נכסים נדרשים</td></tr>
+        </table>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 01 BRAND OVERVIEW -->
+<!-- ═══════════════════════════════════════ -->
+<section id="brand" style="background: white;">
+    <div class="container">
+        <div class="section-label">01 &mdash; BRAND OVERVIEW</div>
+        <h2 class="section-title">סקירת מותג</h2>
+        <div class="divider"></div>
+
+        <table class="spec-table">
+            <tr><th>Property</th><th>Value</th></tr>
+            <tr><td><strong>Company</strong></td><td>Gaya Foods Ltd &mdash; גאיה פודס בע"מ</td></tr>
+            <tr><td><strong>Tagline</strong></td><td>"Supplying Goodness"</td></tr>
+            <tr><td><strong>Established</strong></td><td>2005</td></tr>
+            <tr><td><strong>HQ</strong></td><td>Bsr Towers, Building i, Petah Tikva, Israel</td></tr>
+            <tr><td><strong>Phone</strong></td><td>03-6133898</td></tr>
+            <tr><td><strong>Website</strong></td><td>www.gaya-foods.com</td></tr>
+            <tr><td><strong>Logo</strong></td><td>Existing PNG file (GAYA wordmark + quality badge)</td></tr>
+        </table>
+
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 28px; margin: 40px 0 20px;">Sub-Brands</h3>
+
+        <div class="demo-cards">
+            <div class="demo-card" style="border-top: 3px solid var(--navy);">
+                <div class="icon" style="background: #e8edf5;">🐟</div>
+                <h4>MyTuna</h4>
+                <p>Premium kosher tuna, certified for the American and Israeli market. Hero brand.</p>
+                <div style="margin-top: 12px;">
+                    <span style="font-size: 11px; background: var(--cream); padding: 4px 12px; border-radius: 20px;">KOSHER</span>
+                    <span style="font-size: 11px; background: var(--cream); padding: 4px 12px; border-radius: 20px;">PREMIUM</span>
+                </div>
+            </div>
+            <div class="demo-card" style="border-top: 3px solid var(--green);">
+                <div class="icon" style="background: #e8f5e9;">🍅</div>
+                <h4>La Valle</h4>
+                <p>Premium Italian tomato products. San Marzano, Pomodorini, Passata. Imported from Italy.</p>
+                <div style="margin-top: 12px;">
+                    <span style="font-size: 11px; background: var(--cream); padding: 4px 12px; border-radius: 20px;">ITALIAN</span>
+                    <span style="font-size: 11px; background: var(--cream); padding: 4px 12px; border-radius: 20px;">PREMIUM</span>
+                </div>
+            </div>
+            <div class="demo-card" style="border-top: 3px solid var(--red);">
+                <div class="icon" style="background: #fce4ec;">🏭</div>
+                <h4>DESCO</h4>
+                <p>Industrial-grade tomato products for manufacturers and food service. Bulk packaging.</p>
+                <div style="margin-top: 12px;">
+                    <span style="font-size: 11px; background: var(--cream); padding: 4px 12px; border-radius: 20px;">B2B</span>
+                    <span style="font-size: 11px; background: var(--cream); padding: 4px 12px; border-radius: 20px;">INDUSTRIAL</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="annotation">
+            <strong>Design Note:</strong> Each sub-brand gets its own signature gradient and 100vh scroll section on the homepage. MyTuna = navy/blue, La Valle = green, DESCO = deep red.
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 02 COLOR SYSTEM -->
+<!-- ═══════════════════════════════════════ -->
+<section id="colors">
+    <div class="container">
+        <div class="section-label">02 &mdash; COLOR SYSTEM</div>
+        <h2 class="section-title">פלטת צבעים</h2>
+        <p class="section-desc">The palette is built for dark, cinematic sections. Primary backgrounds are Navy and Dark, with Red as the action color, Gold for accents, and Cream for light sections.</p>
+        <div class="divider"></div>
+
+        <h3 style="font-size: 20px; margin-bottom: 16px;">Primary Colors</h3>
+        <div class="color-grid">
+            <div class="color-card">
+                <div class="color-swatch" style="background: #E63946;"><span>#E63946</span></div>
+                <div class="color-info">
+                    <h4>Gaya Red</h4>
+                    <p>Primary CTA, hamburger overlay, section titles in footer, hover borders, active states</p>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #1D2D44;"><span>#1D2D44</span></div>
+                <div class="color-info">
+                    <h4>Navy</h4>
+                    <p>Hero background, ticker, certifications strip, MyTuna section gradient, heading color on light sections</p>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #2D6A4F;"><span>#2D6A4F</span></div>
+                <div class="color-info">
+                    <h4>Forest Green</h4>
+                    <p>La Valle section gradient, CTA section gradient, eco/organic associations</p>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #F4D03F;"><span>#F4D03F</span></div>
+                <div class="color-info">
+                    <h4>Gold</h4>
+                    <p>Italic accent text, ticker dots, badge borders, certification icons, premium feel</p>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #FFF8E7; border: 1px solid #e9ecef;"><span>#FFF8E7</span></div>
+                <div class="color-info">
+                    <h4>Cream</h4>
+                    <p>Body background, light sections, card backgrounds for tags/labels</p>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="font-size: 20px; margin: 32px 0 16px;">Extended / Utility Colors</h3>
+        <div class="color-grid">
+            <div class="color-card">
+                <div class="color-swatch" style="background: #0a0f18;"><span>#0A0F18</span></div>
+                <div class="color-info">
+                    <h4>Deep Dark</h4>
+                    <p>Footer background, darkest gradient stops</p>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #0d1a3a;"><span>#0D1A3A</span></div>
+                <div class="color-info">
+                    <h4>Dark Blue</h4>
+                    <p>MyTuna section gradient start</p>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #1a3a2a;"><span>#1A3A2A</span></div>
+                <div class="color-info">
+                    <h4>Dark Green</h4>
+                    <p>La Valle section gradient start</p>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #3a0d0d;"><span>#3A0D0D</span></div>
+                <div class="color-info">
+                    <h4>Dark Red</h4>
+                    <p>DESCO section gradient start</p>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #FFFFFF; border: 1px solid #e9ecef;"><span>#FFFFFF</span></div>
+                <div class="color-info">
+                    <h4>White</h4>
+                    <p>Text on dark backgrounds, nav on scroll, cards</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="annotation">
+            <strong>Figma Tip:</strong> Create a <code>Colors</code> page with all swatches as Figma Color Styles. Name them: <code>primary/red</code>, <code>primary/navy</code>, <code>primary/green</code>, <code>primary/gold</code>, <code>primary/cream</code>, <code>extended/deep-dark</code>, etc.
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 03 TYPOGRAPHY -->
+<!-- ═══════════════════════════════════════ -->
+<section id="typography" style="background: white;">
+    <div class="container">
+        <div class="section-label">03 &mdash; TYPOGRAPHY</div>
+        <h2 class="section-title">טיפוגרפיה</h2>
+        <p class="section-desc">Two Google Fonts: Playfair Display for all headings and display text, DM Sans for body copy. Both are free and available in Figma's font library.</p>
+        <div class="divider"></div>
+
+        <div class="type-sample">
+            <div class="font-name">DISPLAY &mdash; PLAYFAIR DISPLAY</div>
+            <div class="preview-playfair">Supplying Goodness</div>
+            <div class="preview-playfair" style="font-style: italic; color: var(--gold); font-size: 32px;">since 2005</div>
+            <div class="type-specs">
+                <div class="type-spec"><strong>Source:</strong> Google Fonts</div>
+                <div class="type-spec"><strong>Weights:</strong> 400, 700, 900</div>
+                <div class="type-spec"><strong>Styles:</strong> Regular + Italic</div>
+                <div class="type-spec"><strong>Use:</strong> All headings, hero text, nav links in menu overlay, stats numbers</div>
+            </div>
+        </div>
+
+        <div class="type-sample">
+            <div class="font-name">BODY &mdash; DM SANS</div>
+            <div class="preview-dm">Premium imported food products for the discerning market.</div>
+            <div class="preview-dm" style="font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--red); font-weight: 700;">EXPLORE OUR PRODUCTS</div>
+            <div class="type-specs">
+                <div class="type-spec"><strong>Source:</strong> Google Fonts</div>
+                <div class="type-spec"><strong>Weights:</strong> 400, 500, 700</div>
+                <div class="type-spec"><strong>Use:</strong> Body text, buttons, labels, nav links, descriptions</div>
+            </div>
+        </div>
+
+        <h3 style="font-size: 20px; margin: 40px 0 16px;">Type Scale (Desktop)</h3>
+        <table class="spec-table">
+            <tr><th>Element</th><th>Font</th><th>Size</th><th>Weight</th><th>Spacing</th><th>Notes</th></tr>
+            <tr>
+                <td><strong>Hero H1</strong></td>
+                <td>Playfair Display</td>
+                <td><code>72px</code></td>
+                <td>900</td>
+                <td><code>-1px</code></td>
+                <td>Centered, white on dark, line-height 1.1</td>
+            </tr>
+            <tr>
+                <td><strong>Section H2</strong></td>
+                <td>Playfair Display</td>
+                <td><code>48px</code></td>
+                <td>900</td>
+                <td><code>-0.5px</code></td>
+                <td>Brand section headings</td>
+            </tr>
+            <tr>
+                <td><strong>Card H3</strong></td>
+                <td>Playfair Display</td>
+                <td><code>28px</code></td>
+                <td>700</td>
+                <td><code>0</code></td>
+                <td>Card titles, sub-sections</td>
+            </tr>
+            <tr>
+                <td><strong>Gold Italic Accent</strong></td>
+                <td>Playfair Display Italic</td>
+                <td><code>20px</code></td>
+                <td>400</td>
+                <td><code>0</code></td>
+                <td>Color: #F4D03F, for taglines under headings</td>
+            </tr>
+            <tr>
+                <td><strong>Section Label</strong></td>
+                <td>DM Sans</td>
+                <td><code>11px</code></td>
+                <td>700</td>
+                <td><code>4px</code></td>
+                <td>UPPERCASE, color: Red (#E63946)</td>
+            </tr>
+            <tr>
+                <td><strong>Body</strong></td>
+                <td>DM Sans</td>
+                <td><code>16px</code></td>
+                <td>400</td>
+                <td><code>0</code></td>
+                <td>Line-height: 1.7, color: #444 on light, rgba(255,255,255,0.7) on dark</td>
+            </tr>
+            <tr>
+                <td><strong>Button</strong></td>
+                <td>DM Sans</td>
+                <td><code>13px</code></td>
+                <td>700</td>
+                <td><code>1px</code></td>
+                <td>UPPERCASE, padding: 14px 32px</td>
+            </tr>
+            <tr>
+                <td><strong>Nav Links</strong></td>
+                <td>DM Sans</td>
+                <td><code>14px</code></td>
+                <td>500</td>
+                <td><code>0.5px</code></td>
+                <td>Desktop navbar</td>
+            </tr>
+            <tr>
+                <td><strong>Menu Overlay Links</strong></td>
+                <td>Playfair Display</td>
+                <td><code>56px</code></td>
+                <td>900</td>
+                <td><code>0</code></td>
+                <td>White on red (#E63946) background</td>
+            </tr>
+            <tr>
+                <td><strong>Ticker</strong></td>
+                <td>Playfair Display</td>
+                <td><code>18px</code></td>
+                <td>700</td>
+                <td><code>2px</code></td>
+                <td>All caps, white on navy, infinite scroll</td>
+            </tr>
+            <tr>
+                <td><strong>Stat Number</strong></td>
+                <td>Playfair Display</td>
+                <td><code>64px</code></td>
+                <td>900</td>
+                <td><code>0</code></td>
+                <td>Navy on cream bg</td>
+            </tr>
+            <tr>
+                <td><strong>Stat Label</strong></td>
+                <td>DM Sans</td>
+                <td><code>12px</code></td>
+                <td>500</td>
+                <td><code>2px</code></td>
+                <td>UPPERCASE, gray</td>
+            </tr>
+            <tr>
+                <td><strong>Shadow/Outline Text</strong></td>
+                <td>Playfair Display</td>
+                <td><code>120px+</code></td>
+                <td>900</td>
+                <td><code>0</code></td>
+                <td>Stroke only, no fill, 1px white @ 8% opacity. Behind main heading.</td>
+            </tr>
+        </table>
+
+        <div class="annotation">
+            <strong>Shadow Text Effect:</strong> In Figma, create a text layer with the same text as the heading but at ~2x size. Set fill to none, add a 1px stroke in white at 5-8% opacity. Position it centered behind the actual heading. This replicates the Bourton Drop Shadow layered effect from BumbleBee.
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 04 DESIGN DNA -->
+<!-- ═══════════════════════════════════════ -->
+<section id="dna">
+    <div class="container">
+        <div class="section-label">04 &mdash; DESIGN DNA</div>
+        <h2 class="section-title">עקרונות עיצוב &mdash; BumbleBee DNA</h2>
+        <p class="section-desc">These are the 12 core design patterns from bumblebee.com that should be replicated and adapted for the Gaya Foods visual language.</p>
+        <div class="divider"></div>
+
+        <!-- DNA 1: Chevron -->
+        <div class="wireframe-block">
+            <span class="block-tag">PATTERN 01</span>
+            <h3>Chevron Clip-Path Hero</h3>
+            <p>The hero section uses a CSS clip-path that creates a V-shaped bottom edge, giving a dynamic, non-rectangular section ending.</p>
+            <div class="code-block">
+<span class="comment">/* Hero section clip-path */</span>
+<span class="sel">.hero</span> {
+    <span class="prop">height</span>: <span class="val">100vh</span>;
+    <span class="prop">clip-path</span>: <span class="val">polygon(0 0, 100% 0, 100% 90%, 50% 100%, 0 90%)</span>;
+    <span class="prop">background</span>: <span class="val">linear-gradient(135deg, #1D2D44, #0d1a2d)</span>;
+}
+            </div>
+            <div class="demo-strip">
+                <div class="demo-chevron">
+                    <div class="shadow-text">GAYA</div>
+                    <h2 style="position: relative; z-index: 1;">Supplying Goodness</h2>
+                    <p style="color: var(--gold); font-family: 'Playfair Display', serif; font-style: italic; position: relative; z-index: 1;">Premium Food Imports Since 2005</p>
+                </div>
+            </div>
+            <div class="annotation">
+                <strong>Figma:</strong> Use a Frame with <code>clip-path</code> or create a vector mask with the polygon shape. The 90%/100%/90% values create a subtle V. Adjust to 85%/100%/85% for a deeper chevron.
+            </div>
+        </div>
+
+        <!-- DNA 2: Full-viewport sections -->
+        <div class="wireframe-block">
+            <span class="block-tag navy">PATTERN 02</span>
+            <h3>Full-Viewport Scroll Sections (100vh)</h3>
+            <p>Each brand section takes up the full viewport height. User scrolls from one immersive brand world to the next. This creates a presentation-like feel.</p>
+            <ul>
+                <li><strong>MyTuna:</strong> <code>background: linear-gradient(135deg, #0d1a3a, #1a2f52)</code></li>
+                <li><strong>La Valle:</strong> <code>background: linear-gradient(135deg, #1a3a2a, #2D6A4F)</code></li>
+                <li><strong>DESCO:</strong> <code>background: linear-gradient(135deg, #3a0d0d, #E63946)</code></li>
+            </ul>
+            <p style="margin-top: 12px;">Layout: 2-column grid. Text side (55%) + Product image side (45%). Alternating left/right between sections.</p>
+        </div>
+
+        <!-- DNA 3: Layered text -->
+        <div class="wireframe-block">
+            <span class="block-tag green">PATTERN 03</span>
+            <h3>Layered Text Effects (Shadow Text)</h3>
+            <p>Behind the main heading, a larger version of the same text (or brand name) appears as a ghost/outline layer. Creates depth without clutter.</p>
+            <ul>
+                <li>Front layer: Playfair Display, 48px, 900 weight, white, full opacity</li>
+                <li>Back layer: Playfair Display, 120px+, 900 weight, NO FILL, 1px stroke, white @ 5-8% opacity</li>
+                <li>Offset: centered behind, or slightly shifted up</li>
+            </ul>
+            <div style="background: var(--navy); padding: 60px; border-radius: 12px; text-align: center; position: relative; overflow: hidden; margin-top: 16px;">
+                <div style="font-family: 'Playfair Display', serif; font-size: 80px; font-weight: 900; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.06); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">MYTUNA</div>
+                <div style="font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; color: white; position: relative; z-index: 1;">Premium Kosher Tuna</div>
+                <div style="font-family: 'Playfair Display', serif; font-size: 16px; font-style: italic; color: var(--gold); position: relative; z-index: 1; margin-top: 8px;">Ocean to table, certified excellence</div>
+            </div>
+        </div>
+
+        <!-- DNA 4: Hamburger menu -->
+        <div class="wireframe-block">
+            <span class="block-tag">PATTERN 04</span>
+            <h3>Full-Screen Hamburger Menu</h3>
+            <p>On click, a full-viewport overlay slides in with Red (#E63946) background. Navigation links are massive Playfair Display text, vertically stacked, centered. Social icons at the bottom.</p>
+            <div class="demo-hamburger">
+                <nav>
+                    <a href="#">Home</a>
+                    <a href="#">Products</a>
+                    <a href="#">About</a>
+                    <a href="#">Contact</a>
+                </nav>
+                <div class="social">
+                    <span>fb</span>
+                    <span>ig</span>
+                    <span>li</span>
+                </div>
+            </div>
+            <ul>
+                <li>Background: <code>#E63946</code> solid</li>
+                <li>Links: Playfair Display, 56px, 900 weight, white</li>
+                <li>Hover: opacity drops to 0.6</li>
+                <li>Close X: top-right, white, 32px</li>
+                <li>Animation: slide from right, 0.4s ease-out</li>
+                <li>Social icons: 44px circles, 1px white border, bottom center</li>
+            </ul>
+        </div>
+
+        <!-- DNA 5: Ticker -->
+        <div class="wireframe-block">
+            <span class="block-tag gold">PATTERN 05</span>
+            <h3>Marquee Ticker Bar</h3>
+            <p>Horizontal infinite-scroll ticker between sections. Navy background, white text, gold dots as separators.</p>
+            <div class="demo-strip">
+                <div class="demo-ticker">
+                    <div class="track">
+                        MYTUNA <span class="gold-dot"></span> LA VALLE <span class="gold-dot"></span> DESCO <span class="gold-dot"></span> KOSHER CERTIFIED <span class="gold-dot"></span> PREMIUM IMPORTS <span class="gold-dot"></span> SINCE 2005 <span class="gold-dot"></span>
+                        MYTUNA <span class="gold-dot"></span> LA VALLE <span class="gold-dot"></span> DESCO <span class="gold-dot"></span> KOSHER CERTIFIED <span class="gold-dot"></span> PREMIUM IMPORTS <span class="gold-dot"></span> SINCE 2005 <span class="gold-dot"></span>
+                    </div>
+                </div>
+            </div>
+            <ul>
+                <li>Background: <code>#1D2D44</code></li>
+                <li>Text: Playfair Display, 18px, 700, white @ 70%, letter-spacing 2px, UPPERCASE</li>
+                <li>Dots: <code>#F4D03F</code>, 6px circles, 24px horizontal margin</li>
+                <li>Speed: ~20 seconds full loop, infinite, linear</li>
+                <li>Height: ~56px with 16px vertical padding</li>
+            </ul>
+        </div>
+
+        <!-- DNA 6: Product Photography -->
+        <div class="wireframe-block">
+            <span class="block-tag navy">PATTERN 06</span>
+            <h3>Product Photography Style</h3>
+            <p>Products float on dark gradient backgrounds with subtle glow effects and drop shadows. This creates a premium, cinematic feel.</p>
+            <ul>
+                <li><strong>Background:</strong> Dark gradient (never plain black)</li>
+                <li><strong>Product:</strong> PNG cutout on transparent background, slightly rotated (2-5 degrees)</li>
+                <li><strong>Glow:</strong> Radial gradient behind product — same hue as section color at 15-20% opacity, 300px radius</li>
+                <li><strong>Shadow:</strong> <code>drop-shadow(0 20px 60px rgba(0,0,0,0.4))</code></li>
+                <li><strong>Scale:</strong> Product fills ~70% of its column height</li>
+                <li><strong>Parallax:</strong> Optional subtle float animation on scroll (2-3px vertical shift)</li>
+            </ul>
+            <div class="annotation">
+                <strong>Photo Requirements:</strong> Need professional product shots on transparent/white background for: MyTuna cans (various sizes), La Valle bottles and cans (Passata, San Marzano, Pomodorini), DESCO industrial containers. Minimum 2000px width, PNG with transparency.
+            </div>
+        </div>
+
+        <!-- DNA 7: Dual CTA -->
+        <div class="wireframe-block">
+            <span class="block-tag green">PATTERN 07</span>
+            <h3>Dual CTA Button Pattern</h3>
+            <p>Every brand section has two buttons side by side: a primary filled button and a secondary outline button.</p>
+            <div style="background: var(--navy); padding: 40px; border-radius: 12px; margin: 16px 0; text-align: center; direction: ltr;">
+                <a class="btn-demo btn-primary" href="#">Explore Products &rarr;</a>
+                <a class="btn-demo btn-outline" href="#">Learn More</a>
+            </div>
+            <table class="spec-table" style="margin-top: 16px;">
+                <tr><th>Property</th><th>Primary (Filled)</th><th>Secondary (Outline)</th></tr>
+                <tr><td>Background</td><td><code>#E63946</code></td><td><code>transparent</code></td></tr>
+                <tr><td>Border</td><td>none</td><td><code>1px solid rgba(255,255,255,0.4)</code></td></tr>
+                <tr><td>Text</td><td>White, 13px, 700, uppercase</td><td>White, 13px, 700, uppercase</td></tr>
+                <tr><td>Padding</td><td><code>14px 32px</code></td><td><code>14px 32px</code></td></tr>
+                <tr><td>Border-radius</td><td><code>8px</code></td><td><code>8px</code></td></tr>
+                <tr><td>Letter-spacing</td><td><code>1px</code></td><td><code>1px</code></td></tr>
+                <tr><td>Hover</td><td>Darken to <code>#c62e3a</code>, lift -2px</td><td>Border goes white 100%</td></tr>
+                <tr><td>Arrow</td><td>Append <code>&rarr;</code> after text</td><td>No arrow</td></tr>
+            </table>
+        </div>
+
+        <!-- DNA 8: Scroll arrows -->
+        <div class="wireframe-block">
+            <span class="block-tag">PATTERN 08</span>
+            <h3>Animated Scroll Arrows</h3>
+            <p>At the bottom of each 100vh section, a bouncing arrow hints to scroll down. Placed center-bottom with absolute positioning.</p>
+            <ul>
+                <li>Container: <code>48px</code> circle, <code>1px</code> border <code>rgba(255,255,255,0.3)</code></li>
+                <li>Icon: Chevron-down arrow, white</li>
+                <li>Animation: translateY 0 &rarr; 10px, 2s infinite ease-in-out</li>
+                <li>Position: <code>bottom: 32px; left: 50%; transform: translateX(-50%)</code></li>
+            </ul>
+        </div>
+
+        <!-- DNA 9: Certifications strip -->
+        <div class="wireframe-block">
+            <span class="block-tag navy">PATTERN 09</span>
+            <h3>Diagonal Certifications Strip</h3>
+            <p>A navy bar with diagonal clip-path containing certification icons in a horizontal row.</p>
+            <div class="demo-cert-strip">
+                <div class="cert">
+                    <div class="cert-icon">OU</div>
+                    <span>KOSHER</span>
+                </div>
+                <div class="cert">
+                    <div class="cert-icon">ISO</div>
+                    <span>ISO 22000</span>
+                </div>
+                <div class="cert">
+                    <div class="cert-icon">H</div>
+                    <span>HACCP</span>
+                </div>
+                <div class="cert">
+                    <div class="cert-icon">IL</div>
+                    <span>HEALTH MIN.</span>
+                </div>
+            </div>
+            <div class="code-block">
+<span class="comment">/* Diagonal strip */</span>
+<span class="sel">.cert-strip</span> {
+    <span class="prop">background</span>: <span class="val">#1D2D44</span>;
+    <span class="prop">clip-path</span>: <span class="val">polygon(0 15%, 100% 0, 100% 85%, 0 100%)</span>;
+    <span class="prop">padding</span>: <span class="val">80px 60px</span>;
+}
+            </div>
+        </div>
+
+        <!-- DNA 10: Stats -->
+        <div class="wireframe-block">
+            <span class="block-tag green">PATTERN 10</span>
+            <h3>Stats / Numbers Section</h3>
+            <p>Big serif numbers with small uppercase labels. 4-column grid on cream/off-white background.</p>
+            <div class="demo-stats">
+                <div class="demo-stat">
+                    <div class="number">20+</div>
+                    <div class="label">YEARS</div>
+                </div>
+                <div class="demo-stat">
+                    <div class="number">500+</div>
+                    <div class="label">CUSTOMERS</div>
+                </div>
+                <div class="demo-stat">
+                    <div class="number">3</div>
+                    <div class="label">BRANDS</div>
+                </div>
+                <div class="demo-stat">
+                    <div class="number">100%</div>
+                    <div class="label">KOSHER</div>
+                </div>
+            </div>
+            <ul>
+                <li>Number: Playfair Display, 64px, 900, Navy (#1D2D44)</li>
+                <li>Label: DM Sans, 12px, 500, uppercase, 2px spacing, gray (#6c757d)</li>
+                <li>Grid: 4 columns, 32px gap, centered</li>
+                <li>Optional: animate count-up on scroll into view</li>
+            </ul>
+        </div>
+
+        <!-- DNA 11: Audience cards -->
+        <div class="wireframe-block">
+            <span class="block-tag">PATTERN 11</span>
+            <h3>Audience / Service Cards</h3>
+            <p>3 cards in a row, white background, subtle shadow, hover effect: lift + red top border appears.</p>
+            <div class="demo-cards">
+                <div class="demo-card">
+                    <div class="icon">🍽️</div>
+                    <h4>Restaurants &amp; Hotels</h4>
+                    <p>Premium ingredients for professional kitchens. Consistent quality, reliable supply.</p>
+                </div>
+                <div class="demo-card">
+                    <div class="icon">🛒</div>
+                    <h4>Retail Chains</h4>
+                    <p>Shelf-ready products with strong branding. Kosher certification for maximum market reach.</p>
+                </div>
+                <div class="demo-card">
+                    <div class="icon">🏭</div>
+                    <h4>Manufacturers</h4>
+                    <p>Industrial-grade ingredients in bulk. Competitive pricing for high-volume production.</p>
+                </div>
+            </div>
+            <table class="spec-table" style="margin-top: 16px;">
+                <tr><th>Property</th><th>Default</th><th>Hover</th></tr>
+                <tr><td>Background</td><td><code>#FFFFFF</code></td><td><code>#FFFFFF</code></td></tr>
+                <tr><td>Border-top</td><td><code>3px solid transparent</code></td><td><code>3px solid #E63946</code></td></tr>
+                <tr><td>Shadow</td><td><code>0 4px 20px rgba(0,0,0,0.06)</code></td><td><code>0 12px 40px rgba(0,0,0,0.12)</code></td></tr>
+                <tr><td>Transform</td><td>none</td><td><code>translateY(-8px)</code></td></tr>
+                <tr><td>Transition</td><td colspan="2"><code>0.3s ease</code></td></tr>
+                <tr><td>Border-radius</td><td colspan="2"><code>16px</code></td></tr>
+                <tr><td>Padding</td><td colspan="2"><code>32px 24px</code></td></tr>
+            </table>
+        </div>
+
+        <!-- DNA 12: Footer -->
+        <div class="wireframe-block">
+            <span class="block-tag navy">PATTERN 12</span>
+            <h3>Footer</h3>
+            <p>Dark footer (#0a0f18), 4-column grid, red section titles, muted white links.</p>
+            <div class="demo-footer">
+                <div>
+                    <div class="logo-text">GAYA</div>
+                    <p>Gaya Foods Ltd &mdash; Premium food imports since 2005. Supplying goodness to restaurants, retailers, and manufacturers across Israel.</p>
+                </div>
+                <div>
+                    <h5>BRANDS</h5>
+                    <a href="#">MyTuna</a>
+                    <a href="#">La Valle</a>
+                    <a href="#">DESCO</a>
+                </div>
+                <div>
+                    <h5>COMPANY</h5>
+                    <a href="#">About Us</a>
+                    <a href="#">Our Story</a>
+                    <a href="#">Certifications</a>
+                    <a href="#">Careers</a>
+                </div>
+                <div>
+                    <h5>CONTACT</h5>
+                    <a href="#">03-6133898</a>
+                    <a href="#">info@gaya-foods.com</a>
+                    <a href="#">Bsr Towers, Petah Tikva</a>
+                </div>
+            </div>
+            <ul style="margin-top: 16px;">
+                <li>Background: <code>#0a0f18</code></li>
+                <li>Grid: 4 columns (2fr 1fr 1fr 1fr), 40px gap</li>
+                <li>Section titles: Red (#E63946), 11px, uppercase, 3px letter-spacing</li>
+                <li>Links: White @ 50%, 13px, no underline, hover: white @ 80%</li>
+                <li>Logo: Playfair Display, 28px, 900, white</li>
+                <li>Bottom bar: 1px top border rgba(255,255,255,0.1), copyright text, social icons</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 05 HOMEPAGE WIREFRAME -->
+<!-- ═══════════════════════════════════════ -->
+<section id="homepage" style="background: white;">
+    <div class="container">
+        <div class="section-label">05 &mdash; HOMEPAGE WIREFRAME</div>
+        <h2 class="section-title">עמוד בית &mdash; Section by Section</h2>
+        <p class="section-desc">The homepage is a vertical scroll of immersive full-height sections. Each is detailed below with exact specs for Figma implementation.</p>
+        <div class="divider"></div>
+
+        <!-- NAV -->
+        <div class="wireframe-block">
+            <span class="block-tag">SECTION 01</span>
+            <h3>Navigation Bar (Fixed)</h3>
+            <ul>
+                <li><strong>State 1 — Transparent:</strong> Background transparent, white logo, white links. Applies when at hero.</li>
+                <li><strong>State 2 — Solid:</strong> Background white, navy logo, navy links, subtle shadow. Triggers after 100px scroll.</li>
+                <li><strong>Layout:</strong> Logo left, nav links center, red CTA button + hamburger icon right</li>
+                <li><strong>Height:</strong> 80px</li>
+                <li><strong>Z-index:</strong> 1000</li>
+                <li><strong>CTA Button:</strong> "Contact Us", Red filled, 12px text, 10px 24px padding, border-radius 6px</li>
+                <li><strong>Hamburger:</strong> 3 lines, 24px wide, 2px thick, 6px spacing. Always visible (desktop + mobile)</li>
+                <li><strong>Links (desktop):</strong> Home, Products, About, Contact &mdash; DM Sans 14px 500</li>
+                <li><strong>Shadow (solid):</strong> <code>0 2px 20px rgba(0,0,0,0.08)</code></li>
+            </ul>
+            <div class="annotation">
+                <strong>Figma:</strong> Create 2 component variants: <code>Nav/Transparent</code> and <code>Nav/Solid</code>. Use auto-layout with space-between for the 3 zones (logo, links, CTA+hamburger).
+            </div>
+        </div>
+
+        <!-- HERO -->
+        <div class="wireframe-block">
+            <span class="block-tag">SECTION 02</span>
+            <h3>Hero Section</h3>
+            <ul>
+                <li><strong>Height:</strong> <code>100vh</code> (use 900px in Figma for 1440px frame)</li>
+                <li><strong>Clip-path:</strong> <code>polygon(0 0, 100% 0, 100% 90%, 50% 100%, 0 90%)</code></li>
+                <li><strong>Background:</strong> Full-bleed food photograph (canned tuna, tomatoes, pasta scene) with dark gradient overlay: <code>linear-gradient(135deg, rgba(29,45,68,0.85), rgba(10,15,24,0.9))</code></li>
+                <li><strong>Content (centered):</strong>
+                    <ul>
+                        <li>Badge: "EST. 2005" — gold border pill, gold text, 12px, 4px letter-spacing</li>
+                        <li>H1: "Supplying Goodness" — Playfair 72px 900 white</li>
+                        <li>Subtitle: "Premium food imports for Israel's finest kitchens" — DM Sans 18px 400 white@60%</li>
+                        <li>Gold accent: "Quality you can taste" — Playfair Italic 20px gold</li>
+                        <li>Buttons: "Explore Products" (red) + "Our Story" (outline)</li>
+                    </ul>
+                </li>
+                <li><strong>Shadow text:</strong> "GAYA" at 200px+ behind content, stroke only</li>
+                <li><strong>Scroll arrow:</strong> Bottom center, bouncing</li>
+            </ul>
+        </div>
+
+        <!-- TICKER -->
+        <div class="wireframe-block">
+            <span class="block-tag gold">SECTION 03</span>
+            <h3>Marquee Ticker</h3>
+            <ul>
+                <li><strong>Height:</strong> 56px</li>
+                <li><strong>Background:</strong> Navy (#1D2D44)</li>
+                <li><strong>Content:</strong> "MYTUNA &bull; LA VALLE &bull; DESCO &bull; KOSHER CERTIFIED &bull; PREMIUM IMPORTS &bull; SINCE 2005"</li>
+                <li><strong>Separator:</strong> Gold (#F4D03F) circles, 6px diameter</li>
+                <li><strong>Text:</strong> Playfair Display, 18px, 700, white@70%, 2px letter-spacing, uppercase</li>
+                <li><strong>Animation:</strong> Infinite horizontal scroll, 20s, linear</li>
+            </ul>
+            <div class="annotation">
+                <strong>Figma:</strong> Duplicate the text string 3x to fill wider than frame. In prototype, use smart-animate between two offset positions, or annotate "infinite marquee scroll" for developer.
+            </div>
+        </div>
+
+        <!-- MYTUNA -->
+        <div class="wireframe-block">
+            <span class="block-tag navy">SECTION 04</span>
+            <h3>MyTuna Brand Section</h3>
+            <div class="demo-strip">
+                <div class="demo-brand-section mytuna">
+                    <div class="text-side">
+                        <div style="font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px;">OUR HERO BRAND</div>
+                        <h3>MyTuna</h3>
+                        <p>Premium kosher tuna, responsibly sourced from the finest fisheries. Certified by leading rabbinical authorities for the American and Israeli markets.</p>
+                        <div class="tags">
+                            <span>Kosher</span>
+                            <span>Premium</span>
+                            <span>Wild Caught</span>
+                        </div>
+                        <div style="margin-top: 20px; direction: ltr;">
+                            <a class="btn-demo btn-primary" href="#" style="font-size: 12px; padding: 12px 24px;">Explore MyTuna &rarr;</a>
+                            <a class="btn-demo btn-outline" href="#" style="font-size: 12px; padding: 12px 24px;">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="product-side">
+                        <div class="product-placeholder">
+                            Product Photo<br>MyTuna Can<br>(PNG cutout with glow)
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ul>
+                <li><strong>Height:</strong> 100vh</li>
+                <li><strong>Background:</strong> <code>linear-gradient(135deg, #0d1a3a, #1a2f52)</code></li>
+                <li><strong>Layout:</strong> 2-column grid — text left (55%), product right (45%)</li>
+                <li><strong>Section label:</strong> "OUR HERO BRAND" — 11px, 4px spacing, Gold (#F4D03F)</li>
+                <li><strong>Heading:</strong> "MyTuna" — Playfair 48px 900 white</li>
+                <li><strong>Shadow text:</strong> "MYTUNA" 120px outline behind heading</li>
+                <li><strong>Body:</strong> DM Sans 16px white@70%, max-width 480px</li>
+                <li><strong>Tags:</strong> Pill borders, rgba(255,255,255,0.3), 11px, 1px spacing</li>
+                <li><strong>CTAs:</strong> Dual button pattern (red + outline)</li>
+                <li><strong>Product:</strong> Floating can with glow effect and drop shadow</li>
+                <li><strong>Scroll arrow:</strong> Bottom center</li>
+            </ul>
+        </div>
+
+        <!-- LA VALLE -->
+        <div class="wireframe-block">
+            <span class="block-tag green">SECTION 05</span>
+            <h3>La Valle Brand Section</h3>
+            <div class="demo-strip">
+                <div class="demo-brand-section lavalle" style="direction: ltr;">
+                    <div class="product-side">
+                        <div class="product-placeholder">
+                            Product Photo<br>La Valle Bottle<br>(PNG cutout with glow)
+                        </div>
+                    </div>
+                    <div class="text-side" style="text-align: left;">
+                        <div style="font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px;">PREMIUM ITALIAN</div>
+                        <h3>La Valle</h3>
+                        <p>Authentic Italian tomato products. San Marzano, Pomodorini, Passata. Imported directly from the sun-kissed fields of Southern Italy.</p>
+                        <div class="tags">
+                            <span>Italian</span>
+                            <span>DOP</span>
+                            <span>Premium</span>
+                        </div>
+                        <div style="margin-top: 20px;">
+                            <a class="btn-demo btn-primary" href="#" style="font-size: 12px; padding: 12px 24px;">Explore La Valle &rarr;</a>
+                            <a class="btn-demo btn-outline" href="#" style="font-size: 12px; padding: 12px 24px;">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ul>
+                <li><strong>Height:</strong> 100vh</li>
+                <li><strong>Background:</strong> <code>linear-gradient(135deg, #1a3a2a, #2D6A4F)</code></li>
+                <li><strong>Layout:</strong> REVERSED — product left (45%), text right (55%)</li>
+                <li><strong>Section label:</strong> "PREMIUM ITALIAN" — Gold</li>
+                <li><strong>Shadow text:</strong> "LA VALLE" outline</li>
+                <li>All other specs same as MyTuna section</li>
+            </ul>
+        </div>
+
+        <!-- DESCO -->
+        <div class="wireframe-block">
+            <span class="block-tag">SECTION 06</span>
+            <h3>DESCO Brand Section</h3>
+            <div class="demo-strip">
+                <div class="demo-brand-section desco">
+                    <div class="text-side">
+                        <div style="font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px;">INDUSTRIAL GRADE</div>
+                        <h3>DESCO</h3>
+                        <p>High-volume tomato products for food manufacturers. Consistent quality, competitive pricing, bulk packaging options.</p>
+                        <div class="tags">
+                            <span>B2B</span>
+                            <span>Industrial</span>
+                            <span>Bulk</span>
+                        </div>
+                        <div style="margin-top: 20px; direction: ltr;">
+                            <a class="btn-demo btn-primary" href="#" style="font-size: 12px; padding: 12px 24px;">Explore DESCO &rarr;</a>
+                            <a class="btn-demo btn-outline" href="#" style="font-size: 12px; padding: 12px 24px;">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="product-side">
+                        <div class="product-placeholder">
+                            Product Photo<br>DESCO Container<br>(PNG cutout with glow)
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ul>
+                <li><strong>Height:</strong> 100vh</li>
+                <li><strong>Background:</strong> <code>linear-gradient(135deg, #3a0d0d, #E63946)</code></li>
+                <li><strong>Layout:</strong> Same as MyTuna — text left, product right</li>
+                <li><strong>Section label:</strong> "INDUSTRIAL GRADE" — Gold</li>
+                <li><strong>Shadow text:</strong> "DESCO" outline</li>
+            </ul>
+        </div>
+
+        <!-- ABOUT / STATS -->
+        <div class="wireframe-block">
+            <span class="block-tag gold">SECTION 07</span>
+            <h3>About / Stats Section</h3>
+            <ul>
+                <li><strong>Background:</strong> Cream (#FFF8E7) or off-white (#f8f9fa)</li>
+                <li><strong>Watermark:</strong> Giant open-quote mark ( &#x201C; ) at 300px+, Navy@5% opacity, top-left</li>
+                <li><strong>Quote:</strong> "We believe in bringing the world's finest food products to every kitchen in Israel." — Playfair Display Italic, 28px, Navy</li>
+                <li><strong>Attribution:</strong> "Gaya Foods Team" — DM Sans 14px, gray</li>
+                <li><strong>Stats grid:</strong> 4 columns below the quote</li>
+            </ul>
+            <div style="background: var(--cream); padding: 60px; border-radius: 16px; margin-top: 16px; position: relative; overflow: hidden; text-align: center;">
+                <div style="font-family: 'Playfair Display', serif; font-size: 200px; color: rgba(29,45,68,0.05); position: absolute; top: -40px; right: 40px; line-height: 1;">&#x201C;</div>
+                <p style="font-family: 'Playfair Display', serif; font-size: 24px; font-style: italic; color: var(--navy); max-width: 600px; margin: 0 auto 40px; position: relative; z-index: 1; line-height: 1.6;">
+                    "We believe in bringing the world's finest food products to every kitchen in Israel."
+                </p>
+                <div class="demo-stats" style="margin-top: 0;">
+                    <div class="demo-stat">
+                        <div class="number">20+</div>
+                        <div class="label">YEARS</div>
+                    </div>
+                    <div class="demo-stat">
+                        <div class="number">500+</div>
+                        <div class="label">CUSTOMERS</div>
+                    </div>
+                    <div class="demo-stat">
+                        <div class="number">3</div>
+                        <div class="label">BRANDS</div>
+                    </div>
+                    <div class="demo-stat">
+                        <div class="number">100%</div>
+                        <div class="label">KOSHER</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WHO WE SERVE -->
+        <div class="wireframe-block">
+            <span class="block-tag green">SECTION 08</span>
+            <h3>Who We Serve (Audience Cards)</h3>
+            <ul>
+                <li><strong>Background:</strong> White (#FFFFFF)</li>
+                <li><strong>Section label:</strong> "WHO WE SERVE" — red, uppercase</li>
+                <li><strong>Heading:</strong> "Trusted by Israel's Leading Businesses" — Playfair 42px</li>
+                <li><strong>Cards:</strong> 3 cards in a row — Restaurants &amp; Hotels, Retail Chains, Manufacturers</li>
+                <li><strong>Card specs:</strong> See Pattern 11 above (white, rounded, hover lift, red top border)</li>
+                <li><strong>Icons:</strong> Use simple line icons or emoji placeholders (knife &amp; fork, shopping cart, factory)</li>
+            </ul>
+        </div>
+
+        <!-- CERTIFICATIONS -->
+        <div class="wireframe-block">
+            <span class="block-tag navy">SECTION 09</span>
+            <h3>Certifications Strip</h3>
+            <ul>
+                <li><strong>Background:</strong> Navy (#1D2D44) with diagonal clip-path</li>
+                <li><strong>Clip-path:</strong> <code>polygon(0 15%, 100% 0, 100% 85%, 0 100%)</code></li>
+                <li><strong>Content:</strong> Horizontal row of certification icons — Kosher (OU/Badatz), ISO, HACCP, Health Ministry</li>
+                <li><strong>Icon containers:</strong> 56px circle, 2px Gold (#F4D03F) border</li>
+                <li><strong>Labels:</strong> 11px uppercase, white@70%</li>
+                <li><strong>Height:</strong> ~240px (including clip padding)</li>
+            </ul>
+        </div>
+
+        <!-- CONTACT CTA -->
+        <div class="wireframe-block">
+            <span class="block-tag green">SECTION 10</span>
+            <h3>Contact CTA Section</h3>
+            <ul>
+                <li><strong>Background:</strong> <code>linear-gradient(135deg, #2D6A4F, #1a3a2a)</code></li>
+                <li><strong>Height:</strong> ~400px, vertically centered content</li>
+                <li><strong>Heading:</strong> "Ready to Partner With Us?" — Playfair 48px white</li>
+                <li><strong>Subheading:</strong> "Get in touch for pricing, samples, or distribution inquiries" — DM Sans 16px white@70%</li>
+                <li><strong>Buttons:</strong> "Call Us: 03-6133898" (red) + "Send Email" (outline)</li>
+            </ul>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="wireframe-block">
+            <span class="block-tag navy">SECTION 11</span>
+            <h3>Footer</h3>
+            <p>See Pattern 12 above. 4-column layout. Deep dark background. Red section titles. Full legal bar at bottom.</p>
+            <ul>
+                <li><strong>Legal bar:</strong> "&#169; 2026 Gaya Foods Ltd. All rights reserved." — 12px, white@30%, 1px top border white@10%</li>
+                <li><strong>Social icons:</strong> Facebook, Instagram, LinkedIn — 36px circles, white@30% border</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 06 INNER PAGES -->
+<!-- ═══════════════════════════════════════ -->
+<section id="inner-pages">
+    <div class="container">
+        <div class="section-label">06 &mdash; INNER PAGES</div>
+        <h2 class="section-title">עמודים פנימיים</h2>
+        <div class="divider"></div>
+
+        <!-- PRODUCTS PAGE -->
+        <div class="wireframe-block">
+            <span class="block-tag">PAGE 02</span>
+            <h3>Products Page</h3>
+            <ul>
+                <li><strong>Hero:</strong> Short hero (50vh), navy gradient, chevron bottom, "Our Products" heading</li>
+                <li><strong>Layout:</strong> 2-column — sidebar (280px) + product grid</li>
+                <li><strong>Sidebar (sticky):</strong>
+                    <ul>
+                        <li>Brand filter: MyTuna / La Valle / DESCO (checkboxes)</li>
+                        <li>Category filter: Tuna, Tomatoes, Sauces, Olive Oil</li>
+                        <li>Format filter: Cans, Bottles, Pouches, Bulk</li>
+                        <li>Filter button style: pill-shaped, outline, hover fill Red</li>
+                    </ul>
+                </li>
+                <li><strong>Product grid:</strong> 3 columns, 24px gap</li>
+                <li><strong>Product card:</strong>
+                    <ul>
+                        <li>White bg, 16px border-radius, hover lift</li>
+                        <li>Image area: 280px height, cream bg (#FFF8E7), product centered</li>
+                        <li>Brand badge: top-left, small pill (MyTuna/La Valle/DESCO)</li>
+                        <li>Title: Playfair 18px 700</li>
+                        <li>Weight: DM Sans 13px gray</li>
+                        <li>CTA: "View Details &rarr;" — Red text, 13px, no bg</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- PRODUCT DETAIL -->
+        <div class="wireframe-block">
+            <span class="block-tag green">PAGE 03</span>
+            <h3>Product Detail Page</h3>
+            <ul>
+                <li><strong>Hero:</strong> 2-column split — image left (50%, navy/green/red bg depending on brand), info right (50%, white bg)</li>
+                <li><strong>Image side:</strong> Large product photo centered on gradient background with glow. Brand badge top-left.</li>
+                <li><strong>Info side:</strong>
+                    <ul>
+                        <li>Breadcrumb: Home &gt; Products &gt; MyTuna &gt; [Product Name] — 12px gray</li>
+                        <li>Brand label: "MYTUNA" — 11px, 4px spacing, Red, uppercase</li>
+                        <li>Product name: Playfair 36px 900 Navy</li>
+                        <li>Short description: DM Sans 16px, gray</li>
+                        <li>Certifications: small icons in a row (kosher, etc.)</li>
+                        <li>CTA: "Request Pricing" — Red button, full width</li>
+                    </ul>
+                </li>
+                <li><strong>Below fold:</strong>
+                    <ul>
+                        <li>Accordion sections: Description, Ingredients, Nutrition Facts, Certifications — each with +/- toggle</li>
+                        <li>Accordion style: border-bottom 1px gray, Playfair 18px title, DM Sans 14px body</li>
+                    </ul>
+                </li>
+                <li><strong>Related Products:</strong> Horizontal carousel, 4 visible, arrows left/right. Same card design as products grid.</li>
+            </ul>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div class="wireframe-block">
+            <span class="block-tag navy">PAGE 04</span>
+            <h3>About Page</h3>
+            <ul>
+                <li><strong>Hero:</strong> 50vh, navy gradient, "Our Story" heading, "Supplying Goodness Since 2005" gold italic</li>
+                <li><strong>Mission section:</strong> Cream bg, 2 columns — large quote left, mission text right</li>
+                <li><strong>Timeline:</strong>
+                    <ul>
+                        <li>Vertical timeline, alternating left/right</li>
+                        <li>Center line: 2px, Red (#E63946)</li>
+                        <li>Year nodes: 40px circles, Red bg, white text, Playfair 16px</li>
+                        <li>Content cards: white, 16px border-radius, shadow, 300px max-width</li>
+                        <li>Events: 2005 Founded, 2008 MyTuna launch, 2012 La Valle partnership, 2016 DESCO line, 2020 500+ customers, 2025 New facility</li>
+                    </ul>
+                </li>
+                <li><strong>Team section (optional):</strong> Grid of circular photos with names and titles</li>
+                <li><strong>Values:</strong> 3 cards — Quality, Reliability, Partnership (same card style as audience cards)</li>
+            </ul>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div class="wireframe-block">
+            <span class="block-tag">PAGE 05</span>
+            <h3>Contact Page</h3>
+            <ul>
+                <li><strong>Hero:</strong> 50vh, green gradient, "Get In Touch" heading</li>
+                <li><strong>Layout:</strong> 2-column below hero</li>
+                <li><strong>Left column (info):</strong>
+                    <ul>
+                        <li>Phone: 03-6133898 (with icon)</li>
+                        <li>Email: info@gaya-foods.com</li>
+                        <li>Address: Bsr Towers, Building i, Petah Tikva</li>
+                        <li>Working hours: Sun-Thu 08:00-17:00</li>
+                        <li>Map: Embedded Google Map, 16px border-radius</li>
+                    </ul>
+                </li>
+                <li><strong>Right column (form):</strong>
+                    <ul>
+                        <li>Fields: Name, Company, Email, Phone, Subject (dropdown: General / Pricing / Samples / Distribution / Other), Message</li>
+                        <li>Input style: full-width, 48px height, 1px border #e9ecef, 8px radius, 16px padding, DM Sans 14px</li>
+                        <li>Focus state: border-color Red</li>
+                        <li>Submit: "Send Message" — Red, full width, 52px height</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 07 COMPONENTS LIBRARY -->
+<!-- ═══════════════════════════════════════ -->
+<section id="components" style="background: white;">
+    <div class="container">
+        <div class="section-label">07 &mdash; COMPONENT LIBRARY</div>
+        <h2 class="section-title">ספריית רכיבים ל-Figma</h2>
+        <p class="section-desc">Create these as reusable Figma components with auto-layout. Use variants where noted.</p>
+        <div class="divider"></div>
+
+        <table class="spec-table">
+            <tr><th>Component</th><th>Variants</th><th>Key Properties</th></tr>
+            <tr>
+                <td><strong>Button</strong></td>
+                <td>Primary, Outline, Ghost, Disabled<br>Size: SM (36px), MD (44px), LG (52px)</td>
+                <td>Auto-layout, 8px icon gap, hover state</td>
+            </tr>
+            <tr>
+                <td><strong>Nav Bar</strong></td>
+                <td>Transparent, Solid</td>
+                <td>Fixed position, auto-layout space-between, 80px height</td>
+            </tr>
+            <tr>
+                <td><strong>Product Card</strong></td>
+                <td>Default, Hover</td>
+                <td>280px image area, auto-layout vertical, 16px radius</td>
+            </tr>
+            <tr>
+                <td><strong>Brand Section</strong></td>
+                <td>Text-Left, Text-Right</td>
+                <td>100vh frame, 2-col grid, gradient bg, shadow text</td>
+            </tr>
+            <tr>
+                <td><strong>Audience Card</strong></td>
+                <td>Default, Hover</td>
+                <td>Icon + title + description, center aligned, 16px radius</td>
+            </tr>
+            <tr>
+                <td><strong>Section Header</strong></td>
+                <td>Left-aligned, Centered</td>
+                <td>Label + Title + Description + Divider</td>
+            </tr>
+            <tr>
+                <td><strong>Stat Block</strong></td>
+                <td>Single variant</td>
+                <td>Number + label, center aligned</td>
+            </tr>
+            <tr>
+                <td><strong>Badge/Tag</strong></td>
+                <td>Dark (on light bg), Light (on dark bg), Gold (brand)</td>
+                <td>Pill shape, 4px-14px padding, 20px radius</td>
+            </tr>
+            <tr>
+                <td><strong>Certification Icon</strong></td>
+                <td>Kosher, ISO, HACCP, Health</td>
+                <td>56px circle, gold border, icon center, label below</td>
+            </tr>
+            <tr>
+                <td><strong>Input Field</strong></td>
+                <td>Default, Focus, Error, Disabled</td>
+                <td>48px height, 8px radius, label above</td>
+            </tr>
+            <tr>
+                <td><strong>Accordion</strong></td>
+                <td>Closed, Open</td>
+                <td>Title + toggle icon + collapsible body</td>
+            </tr>
+            <tr>
+                <td><strong>Hamburger Menu</strong></td>
+                <td>Open (overlay)</td>
+                <td>Full viewport, red bg, large links, social row</td>
+            </tr>
+            <tr>
+                <td><strong>Scroll Arrow</strong></td>
+                <td>Light (white), Dark (navy)</td>
+                <td>48px circle, border, chevron icon, bounce annotation</td>
+            </tr>
+            <tr>
+                <td><strong>Footer</strong></td>
+                <td>Single variant</td>
+                <td>4-col grid, dark bg, legal bar at bottom</td>
+            </tr>
+        </table>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 08 RESPONSIVE & INTERACTIONS -->
+<!-- ═══════════════════════════════════════ -->
+<section id="responsive">
+    <div class="container">
+        <div class="section-label">08 &mdash; RESPONSIVE & INTERACTIONS</div>
+        <h2 class="section-title">רספונסיב ואנימציות</h2>
+        <div class="divider"></div>
+
+        <h3 style="font-size: 20px; margin-bottom: 16px;">Breakpoints</h3>
+        <table class="spec-table">
+            <tr><th>Breakpoint</th><th>Width</th><th>Figma Frame</th><th>Key Changes</th></tr>
+            <tr>
+                <td><strong>Desktop XL</strong></td>
+                <td>1440px+</td>
+                <td>1440 x 900</td>
+                <td>Primary design. All grids at max columns.</td>
+            </tr>
+            <tr>
+                <td><strong>Desktop</strong></td>
+                <td>1024-1439px</td>
+                <td>1280 x 900</td>
+                <td>Tighter spacing. Same layout.</td>
+            </tr>
+            <tr>
+                <td><strong>Tablet</strong></td>
+                <td>768-1023px</td>
+                <td>768 x 1024</td>
+                <td>Brand sections stack vertical. Product grid 2-col. Sidebar collapses to top filter bar.</td>
+            </tr>
+            <tr>
+                <td><strong>Mobile</strong></td>
+                <td>320-767px</td>
+                <td>375 x 812</td>
+                <td>Single column everything. Hero H1 drops to 36px. Stats 2x2 grid. Nav links hidden (hamburger only). Footer stacks.</td>
+            </tr>
+        </table>
+
+        <h3 style="font-size: 20px; margin: 40px 0 16px;">Animations &amp; Interactions</h3>
+        <table class="spec-table">
+            <tr><th>Element</th><th>Trigger</th><th>Animation</th><th>Duration / Easing</th></tr>
+            <tr>
+                <td>Nav transparent &rarr; solid</td>
+                <td>Scroll &gt; 100px</td>
+                <td>Background fades to white, logo/links change to navy</td>
+                <td>0.3s ease</td>
+            </tr>
+            <tr>
+                <td>Scroll arrow</td>
+                <td>Always</td>
+                <td>translateY(0) &rarr; translateY(10px) &rarr; translateY(0)</td>
+                <td>2s ease-in-out infinite</td>
+            </tr>
+            <tr>
+                <td>Marquee ticker</td>
+                <td>Always</td>
+                <td>translateX(0) &rarr; translateX(-50%)</td>
+                <td>20s linear infinite</td>
+            </tr>
+            <tr>
+                <td>Card hover</td>
+                <td>Hover</td>
+                <td>translateY(-8px), shadow increase, border-top red</td>
+                <td>0.3s ease</td>
+            </tr>
+            <tr>
+                <td>Button hover</td>
+                <td>Hover</td>
+                <td>translateY(-2px), background darken or border brighten</td>
+                <td>0.3s ease</td>
+            </tr>
+            <tr>
+                <td>Hamburger menu</td>
+                <td>Click</td>
+                <td>Slide in from right, full viewport, red overlay</td>
+                <td>0.4s ease-out</td>
+            </tr>
+            <tr>
+                <td>Stats numbers</td>
+                <td>Scroll into view</td>
+                <td>Count up from 0 to target number</td>
+                <td>1.5s ease-out</td>
+            </tr>
+            <tr>
+                <td>Section content</td>
+                <td>Scroll into view</td>
+                <td>Fade in + translateY(30px &rarr; 0)</td>
+                <td>0.6s ease-out, 0.1s stagger between items</td>
+            </tr>
+            <tr>
+                <td>Product images</td>
+                <td>Scroll parallax</td>
+                <td>Subtle 2-3px vertical shift on scroll</td>
+                <td>Continuous, tied to scroll position</td>
+            </tr>
+            <tr>
+                <td>Accordion</td>
+                <td>Click</td>
+                <td>Height expand, icon rotate 45deg</td>
+                <td>0.3s ease</td>
+            </tr>
+        </table>
+
+        <div class="annotation">
+            <strong>Figma Prototype:</strong> Set up smart-animate transitions between homepage sections. Use scroll-triggered overlays for the menu. For the ticker, create 2 frames with different text positions and loop between them.
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 09 ASSET CHECKLIST -->
+<!-- ═══════════════════════════════════════ -->
+<section id="assets" style="background: white;">
+    <div class="container">
+        <div class="section-label">09 &mdash; ASSET CHECKLIST</div>
+        <h2 class="section-title">רשימת נכסים נדרשים</h2>
+        <p class="section-desc">Everything the designer needs before starting the Figma build.</p>
+        <div class="divider"></div>
+
+        <table class="spec-table">
+            <tr><th style="width: 40px;">&#9744;</th><th>Asset</th><th>Format</th><th>Notes</th></tr>
+            <tr><td>&#9744;</td><td><strong>Gaya Foods logo</strong></td><td>SVG + PNG</td><td>Wordmark + badge, white and dark versions</td></tr>
+            <tr><td>&#9744;</td><td><strong>MyTuna logo</strong></td><td>SVG + PNG</td><td>Brand logo for section label</td></tr>
+            <tr><td>&#9744;</td><td><strong>La Valle logo</strong></td><td>SVG + PNG</td><td>Brand logo for section label</td></tr>
+            <tr><td>&#9744;</td><td><strong>DESCO logo</strong></td><td>SVG + PNG</td><td>Brand logo for section label</td></tr>
+            <tr><td>&#9744;</td><td><strong>MyTuna product photos</strong></td><td>PNG (transparent)</td><td>Multiple can sizes, 2000px+ width</td></tr>
+            <tr><td>&#9744;</td><td><strong>La Valle product photos</strong></td><td>PNG (transparent)</td><td>Passata, San Marzano, Pomodorini bottles/cans</td></tr>
+            <tr><td>&#9744;</td><td><strong>DESCO product photos</strong></td><td>PNG (transparent)</td><td>Industrial containers, bulk packaging</td></tr>
+            <tr><td>&#9744;</td><td><strong>Hero background photo</strong></td><td>JPG (4K)</td><td>Food scene — canned goods, tomatoes, tuna, Mediterranean feel</td></tr>
+            <tr><td>&#9744;</td><td><strong>Kosher certification logo</strong></td><td>SVG</td><td>OU or Badatz symbol</td></tr>
+            <tr><td>&#9744;</td><td><strong>ISO certification logo</strong></td><td>SVG</td><td>ISO 22000</td></tr>
+            <tr><td>&#9744;</td><td><strong>HACCP logo</strong></td><td>SVG</td><td>HACCP certification mark</td></tr>
+            <tr><td>&#9744;</td><td><strong>Icon set</strong></td><td>SVG</td><td>Phosphor Icons or Lucide — line style, 1.5px stroke</td></tr>
+            <tr><td>&#9744;</td><td><strong>Social icons</strong></td><td>SVG</td><td>Facebook, Instagram, LinkedIn</td></tr>
+            <tr><td>&#9744;</td><td><strong>Playfair Display</strong></td><td>Google Fonts</td><td>400, 700, 900 + Italic</td></tr>
+            <tr><td>&#9744;</td><td><strong>DM Sans</strong></td><td>Google Fonts</td><td>400, 500, 700</td></tr>
+        </table>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- REFERENCE -->
+<!-- ═══════════════════════════════════════ -->
+<section id="reference" style="background: var(--navy); color: white;">
+    <div class="container" style="text-align: center; padding: 80px 0;">
+        <div class="section-label" style="color: var(--gold);">DESIGN REFERENCE</div>
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 900; margin-bottom: 16px;">bumblebee.com</h2>
+        <p style="color: rgba(255,255,255,0.5); font-size: 16px; max-width: 600px; margin: 0 auto 32px; direction: ltr; text-align: center;">
+            Visit <strong style="color: white;">bumblebee.com</strong> to see the live reference for chevron hero, full-viewport sections, layered text, ticker bar, product photography style, and overall dark cinematic aesthetic.
+        </p>
+        <p style="color: rgba(255,255,255,0.3); font-size: 13px;">
+            Note: We are replicating the <em>design patterns and visual language</em>, not the content. All imagery, copy, and brand elements will be Gaya Foods originals.
+        </p>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- FOOTER -->
+<!-- ═══════════════════════════════════════ -->
+<footer style="background: var(--dark); padding: 40px; text-align: center;">
+    <p style="color: rgba(255,255,255,0.3); font-size: 13px;">
+        Gaya Foods Ltd &mdash; Figma Design Brief v1.0 &mdash; March 2026
+    </p>
+    <p style="color: rgba(255,255,255,0.15); font-size: 12px; margin-top: 8px;">
+        Prepared with Claude Code &mdash; Supplying Goodness
+    </p>
+</footer>
+
+</body>
+</html>
