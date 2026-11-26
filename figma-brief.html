@@ -398,7 +398,6 @@
             padding: 0 60px;
             color: white;
         }
-        .demo-brand-section.mytuna { background: linear-gradient(135deg, #0d1a3a, #1a2f52); }
         .demo-brand-section.lavalle { background: linear-gradient(135deg, #1a3a2a, var(--green)); }
         .demo-brand-section.desco { background: linear-gradient(135deg, #3a0d0d, var(--red)); }
         .demo-brand-section .text-side h3 {
@@ -783,16 +782,7 @@
 
         <h3 style="font-family: 'Playfair Display', serif; font-size: 28px; margin: 40px 0 20px;">Sub-Brands</h3>
 
-        <div class="demo-cards">
-            <div class="demo-card" style="border-top: 3px solid var(--navy);">
-                <div class="icon" style="background: #e8edf5;">🐟</div>
-                <h4>MyTuna</h4>
-                <p>Premium kosher tuna, certified for the American and Israeli market. Hero brand.</p>
-                <div style="margin-top: 12px;">
-                    <span style="font-size: 11px; background: var(--cream); padding: 4px 12px; border-radius: 20px;">KOSHER</span>
-                    <span style="font-size: 11px; background: var(--cream); padding: 4px 12px; border-radius: 20px;">PREMIUM</span>
-                </div>
-            </div>
+        <div class="demo-cards" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
             <div class="demo-card" style="border-top: 3px solid var(--green);">
                 <div class="icon" style="background: #e8f5e9;">🍅</div>
                 <h4>La Valle</h4>
@@ -814,7 +804,7 @@
         </div>
 
         <div class="annotation">
-            <strong>Design Note:</strong> Each sub-brand gets its own signature gradient and 100vh scroll section on the homepage. MyTuna = navy/blue, La Valle = green, DESCO = deep red.
+            <strong>Design Note:</strong> Each sub-brand gets its own signature gradient and 100vh scroll section on the homepage. La Valle = green, DESCO = deep red.
         </div>
     </div>
 </section>
@@ -842,7 +832,7 @@
                 <div class="color-swatch" style="background: #1D2D44;"><span>#1D2D44</span></div>
                 <div class="color-info">
                     <h4>Navy</h4>
-                    <p>Hero background, ticker, certifications strip, MyTuna section gradient, heading color on light sections</p>
+                    <p>Hero background, ticker, certifications strip, heading color on light sections</p>
                 </div>
             </div>
             <div class="color-card">
@@ -875,13 +865,6 @@
                 <div class="color-info">
                     <h4>Deep Dark</h4>
                     <p>Footer background, darkest gradient stops</p>
-                </div>
-            </div>
-            <div class="color-card">
-                <div class="color-swatch" style="background: #0d1a3a;"><span>#0D1A3A</span></div>
-                <div class="color-info">
-                    <h4>Dark Blue</h4>
-                    <p>MyTuna section gradient start</p>
                 </div>
             </div>
             <div class="color-card">
@@ -1102,7 +1085,6 @@
             <h3>Full-Viewport Scroll Sections (100vh)</h3>
             <p>Each brand section takes up the full viewport height. User scrolls from one immersive brand world to the next. This creates a presentation-like feel.</p>
             <ul>
-                <li><strong>MyTuna:</strong> <code>background: linear-gradient(135deg, #0d1a3a, #1a2f52)</code></li>
                 <li><strong>La Valle:</strong> <code>background: linear-gradient(135deg, #1a3a2a, #2D6A4F)</code></li>
                 <li><strong>DESCO:</strong> <code>background: linear-gradient(135deg, #3a0d0d, #E63946)</code></li>
             </ul>
@@ -1120,9 +1102,9 @@
                 <li>Offset: centered behind, or slightly shifted up</li>
             </ul>
             <div style="background: var(--navy); padding: 60px; border-radius: 12px; text-align: center; position: relative; overflow: hidden; margin-top: 16px;">
-                <div style="font-family: 'Playfair Display', serif; font-size: 80px; font-weight: 900; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.06); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">MYTUNA</div>
-                <div style="font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; color: white; position: relative; z-index: 1;">Premium Kosher Tuna</div>
-                <div style="font-family: 'Playfair Display', serif; font-size: 16px; font-style: italic; color: var(--gold); position: relative; z-index: 1; margin-top: 8px;">Ocean to table, certified excellence</div>
+                <div style="font-family: 'Playfair Display', serif; font-size: 80px; font-weight: 900; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.06); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">LA VALLE</div>
+                <div style="font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; color: white; position: relative; z-index: 1;">Premium Italian Tomato Products</div>
+                <div style="font-family: 'Playfair Display', serif; font-size: 16px; font-style: italic; color: var(--gold); position: relative; z-index: 1; margin-top: 8px;">Imported from Italy</div>
             </div>
         </div>
 
@@ -1162,8 +1144,8 @@
             <div class="demo-strip">
                 <div class="demo-ticker">
                     <div class="track">
-                        MYTUNA <span class="gold-dot"></span> LA VALLE <span class="gold-dot"></span> DESCO <span class="gold-dot"></span> KOSHER CERTIFIED <span class="gold-dot"></span> PREMIUM IMPORTS <span class="gold-dot"></span> SINCE 2005 <span class="gold-dot"></span>
-                        MYTUNA <span class="gold-dot"></span> LA VALLE <span class="gold-dot"></span> DESCO <span class="gold-dot"></span> KOSHER CERTIFIED <span class="gold-dot"></span> PREMIUM IMPORTS <span class="gold-dot"></span> SINCE 2005 <span class="gold-dot"></span>
+                        LA VALLE <span class="gold-dot"></span> DESCO <span class="gold-dot"></span> KOSHER CERTIFIED <span class="gold-dot"></span> PREMIUM IMPORTS <span class="gold-dot"></span> SINCE 2005 <span class="gold-dot"></span>
+                        LA VALLE <span class="gold-dot"></span> DESCO <span class="gold-dot"></span> KOSHER CERTIFIED <span class="gold-dot"></span> PREMIUM IMPORTS <span class="gold-dot"></span> SINCE 2005 <span class="gold-dot"></span>
                     </div>
                 </div>
             </div>
@@ -1190,7 +1172,7 @@
                 <li><strong>Parallax:</strong> Optional subtle float animation on scroll (2-3px vertical shift)</li>
             </ul>
             <div class="annotation">
-                <strong>Photo Requirements:</strong> Need professional product shots on transparent/white background for: MyTuna cans (various sizes), La Valle bottles and cans (Passata, San Marzano, Pomodorini), DESCO industrial containers. Minimum 2000px width, PNG with transparency.
+                <strong>Photo Requirements:</strong> Need professional product shots on transparent/white background for: La Valle bottles and cans (Passata, San Marzano, Pomodorini), DESCO industrial containers. Minimum 2000px width, PNG with transparency.
             </div>
         </div>
 
@@ -1339,7 +1321,6 @@
                 </div>
                 <div>
                     <h5>BRANDS</h5>
-                    <a href="#">MyTuna</a>
                     <a href="#">La Valle</a>
                     <a href="#">DESCO</a>
                 </div>
@@ -1428,7 +1409,7 @@
             <ul>
                 <li><strong>Height:</strong> 56px</li>
                 <li><strong>Background:</strong> Navy (#1D2D44)</li>
-                <li><strong>Content:</strong> "MYTUNA &bull; LA VALLE &bull; DESCO &bull; KOSHER CERTIFIED &bull; PREMIUM IMPORTS &bull; SINCE 2005"</li>
+                <li><strong>Content:</strong> "LA VALLE &bull; DESCO &bull; KOSHER CERTIFIED &bull; PREMIUM IMPORTS &bull; SINCE 2005"</li>
                 <li><strong>Separator:</strong> Gold (#F4D03F) circles, 6px diameter</li>
                 <li><strong>Text:</strong> Playfair Display, 18px, 700, white@70%, 2px letter-spacing, uppercase</li>
                 <li><strong>Animation:</strong> Infinite horizontal scroll, 20s, linear</li>
@@ -1438,51 +1419,9 @@
             </div>
         </div>
 
-        <!-- MYTUNA -->
-        <div class="wireframe-block">
-            <span class="block-tag navy">SECTION 04</span>
-            <h3>MyTuna Brand Section</h3>
-            <div class="demo-strip">
-                <div class="demo-brand-section mytuna">
-                    <div class="text-side">
-                        <div style="font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px;">OUR HERO BRAND</div>
-                        <h3>MyTuna</h3>
-                        <p>Premium kosher tuna, responsibly sourced from the finest fisheries. Certified by leading rabbinical authorities for the American and Israeli markets.</p>
-                        <div class="tags">
-                            <span>Kosher</span>
-                            <span>Premium</span>
-                            <span>Wild Caught</span>
-                        </div>
-                        <div style="margin-top: 20px; direction: ltr;">
-                            <a class="btn-demo btn-primary" href="#" style="font-size: 12px; padding: 12px 24px;">Explore MyTuna &rarr;</a>
-                            <a class="btn-demo btn-outline" href="#" style="font-size: 12px; padding: 12px 24px;">Learn More</a>
-                        </div>
-                    </div>
-                    <div class="product-side">
-                        <div class="product-placeholder">
-                            Product Photo<br>MyTuna Can<br>(PNG cutout with glow)
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <ul>
-                <li><strong>Height:</strong> 100vh</li>
-                <li><strong>Background:</strong> <code>linear-gradient(135deg, #0d1a3a, #1a2f52)</code></li>
-                <li><strong>Layout:</strong> 2-column grid — text left (55%), product right (45%)</li>
-                <li><strong>Section label:</strong> "OUR HERO BRAND" — 11px, 4px spacing, Gold (#F4D03F)</li>
-                <li><strong>Heading:</strong> "MyTuna" — Playfair 48px 900 white</li>
-                <li><strong>Shadow text:</strong> "MYTUNA" 120px outline behind heading</li>
-                <li><strong>Body:</strong> DM Sans 16px white@70%, max-width 480px</li>
-                <li><strong>Tags:</strong> Pill borders, rgba(255,255,255,0.3), 11px, 1px spacing</li>
-                <li><strong>CTAs:</strong> Dual button pattern (red + outline)</li>
-                <li><strong>Product:</strong> Floating can with glow effect and drop shadow</li>
-                <li><strong>Scroll arrow:</strong> Bottom center</li>
-            </ul>
-        </div>
-
         <!-- LA VALLE -->
         <div class="wireframe-block">
-            <span class="block-tag green">SECTION 05</span>
+            <span class="block-tag green">SECTION 04</span>
             <h3>La Valle Brand Section</h3>
             <div class="demo-strip">
                 <div class="demo-brand-section lavalle" style="direction: ltr;">
@@ -1511,15 +1450,20 @@
                 <li><strong>Height:</strong> 100vh</li>
                 <li><strong>Background:</strong> <code>linear-gradient(135deg, #1a3a2a, #2D6A4F)</code></li>
                 <li><strong>Layout:</strong> REVERSED — product left (45%), text right (55%)</li>
-                <li><strong>Section label:</strong> "PREMIUM ITALIAN" — Gold</li>
-                <li><strong>Shadow text:</strong> "LA VALLE" outline</li>
-                <li>All other specs same as MyTuna section</li>
+                <li><strong>Section label:</strong> "PREMIUM ITALIAN" — 11px, 4px spacing, Gold (#F4D03F)</li>
+                <li><strong>Shadow text:</strong> "LA VALLE" 120px outline behind heading</li>
+                <li><strong>Heading:</strong> "La Valle" — Playfair 48px 900 white</li>
+                <li><strong>Body:</strong> DM Sans 16px white@70%, max-width 480px</li>
+                <li><strong>Tags:</strong> Pill borders, rgba(255,255,255,0.3), 11px, 1px spacing</li>
+                <li><strong>CTAs:</strong> Dual button pattern (red + outline)</li>
+                <li><strong>Product:</strong> Floating product with glow effect and drop shadow</li>
+                <li><strong>Scroll arrow:</strong> Bottom center</li>
             </ul>
         </div>
 
         <!-- DESCO -->
         <div class="wireframe-block">
-            <span class="block-tag">SECTION 06</span>
+            <span class="block-tag">SECTION 05</span>
             <h3>DESCO Brand Section</h3>
             <div class="demo-strip">
                 <div class="demo-brand-section desco">
@@ -1547,7 +1491,7 @@
             <ul>
                 <li><strong>Height:</strong> 100vh</li>
                 <li><strong>Background:</strong> <code>linear-gradient(135deg, #3a0d0d, #E63946)</code></li>
-                <li><strong>Layout:</strong> Same as MyTuna — text left, product right</li>
+                <li><strong>Layout:</strong> Text left, product right</li>
                 <li><strong>Section label:</strong> "INDUSTRIAL GRADE" — Gold</li>
                 <li><strong>Shadow text:</strong> "DESCO" outline</li>
             </ul>
@@ -1555,7 +1499,7 @@
 
         <!-- ABOUT / STATS -->
         <div class="wireframe-block">
-            <span class="block-tag gold">SECTION 07</span>
+            <span class="block-tag gold">SECTION 06</span>
             <h3>About / Stats Section</h3>
             <ul>
                 <li><strong>Background:</strong> Cream (#FFF8E7) or off-white (#f8f9fa)</li>
@@ -1592,7 +1536,7 @@
 
         <!-- WHO WE SERVE -->
         <div class="wireframe-block">
-            <span class="block-tag green">SECTION 08</span>
+            <span class="block-tag green">SECTION 07</span>
             <h3>Who We Serve (Audience Cards)</h3>
             <ul>
                 <li><strong>Background:</strong> White (#FFFFFF)</li>
@@ -1606,7 +1550,7 @@
 
         <!-- CERTIFICATIONS -->
         <div class="wireframe-block">
-            <span class="block-tag navy">SECTION 09</span>
+            <span class="block-tag navy">SECTION 08</span>
             <h3>Certifications Strip</h3>
             <ul>
                 <li><strong>Background:</strong> Navy (#1D2D44) with diagonal clip-path</li>
@@ -1620,7 +1564,7 @@
 
         <!-- CONTACT CTA -->
         <div class="wireframe-block">
-            <span class="block-tag green">SECTION 10</span>
+            <span class="block-tag green">SECTION 09</span>
             <h3>Contact CTA Section</h3>
             <ul>
                 <li><strong>Background:</strong> <code>linear-gradient(135deg, #2D6A4F, #1a3a2a)</code></li>
@@ -1633,7 +1577,7 @@
 
         <!-- FOOTER -->
         <div class="wireframe-block">
-            <span class="block-tag navy">SECTION 11</span>
+            <span class="block-tag navy">SECTION 10</span>
             <h3>Footer</h3>
             <p>See Pattern 12 above. 4-column layout. Deep dark background. Red section titles. Full legal bar at bottom.</p>
             <ul>
@@ -1662,7 +1606,7 @@
                 <li><strong>Layout:</strong> 2-column — sidebar (280px) + product grid</li>
                 <li><strong>Sidebar (sticky):</strong>
                     <ul>
-                        <li>Brand filter: MyTuna / La Valle / DESCO (checkboxes)</li>
+                        <li>Brand filter: La Valle / DESCO (checkboxes)</li>
                         <li>Category filter: Tuna, Tomatoes, Sauces, Olive Oil</li>
                         <li>Format filter: Cans, Bottles, Pouches, Bulk</li>
                         <li>Filter button style: pill-shaped, outline, hover fill Red</li>
@@ -1673,7 +1617,7 @@
                     <ul>
                         <li>White bg, 16px border-radius, hover lift</li>
                         <li>Image area: 280px height, cream bg (#FFF8E7), product centered</li>
-                        <li>Brand badge: top-left, small pill (MyTuna/La Valle/DESCO)</li>
+                        <li>Brand badge: top-left, small pill (La Valle/DESCO)</li>
                         <li>Title: Playfair 18px 700</li>
                         <li>Weight: DM Sans 13px gray</li>
                         <li>CTA: "View Details &rarr;" — Red text, 13px, no bg</li>
@@ -1691,8 +1635,8 @@
                 <li><strong>Image side:</strong> Large product photo centered on gradient background with glow. Brand badge top-left.</li>
                 <li><strong>Info side:</strong>
                     <ul>
-                        <li>Breadcrumb: Home &gt; Products &gt; MyTuna &gt; [Product Name] — 12px gray</li>
-                        <li>Brand label: "MYTUNA" — 11px, 4px spacing, Red, uppercase</li>
+                        <li>Breadcrumb: Home &gt; Products &gt; [Brand] &gt; [Product Name] — 12px gray</li>
+                        <li>Brand label: "[BRAND]" — 11px, 4px spacing, Red, uppercase</li>
                         <li>Product name: Playfair 36px 900 Navy</li>
                         <li>Short description: DM Sans 16px, gray</li>
                         <li>Certifications: small icons in a row (kosher, etc.)</li>
@@ -1722,7 +1666,7 @@
                         <li>Center line: 2px, Red (#E63946)</li>
                         <li>Year nodes: 40px circles, Red bg, white text, Playfair 16px</li>
                         <li>Content cards: white, 16px border-radius, shadow, 300px max-width</li>
-                        <li>Events: 2005 Founded, 2008 MyTuna launch, 2012 La Valle partnership, 2016 DESCO line, 2020 500+ customers, 2025 New facility</li>
+                        <li>Events: 2005 Founded, 2012 La Valle partnership, 2016 DESCO line, 2020 500+ customers, 2025 New facility</li>
                     </ul>
                 </li>
                 <li><strong>Team section (optional):</strong> Grid of circular photos with names and titles</li>
@@ -1967,10 +1911,8 @@
         <table class="spec-table">
             <tr><th style="width: 40px;">&#9744;</th><th>Asset</th><th>Format</th><th>Notes</th></tr>
             <tr><td>&#9744;</td><td><strong>Gaya Foods logo</strong></td><td>SVG + PNG</td><td>Wordmark + badge, white and dark versions</td></tr>
-            <tr><td>&#9744;</td><td><strong>MyTuna logo</strong></td><td>SVG + PNG</td><td>Brand logo for section label</td></tr>
             <tr><td>&#9744;</td><td><strong>La Valle logo</strong></td><td>SVG + PNG</td><td>Brand logo for section label</td></tr>
             <tr><td>&#9744;</td><td><strong>DESCO logo</strong></td><td>SVG + PNG</td><td>Brand logo for section label</td></tr>
-            <tr><td>&#9744;</td><td><strong>MyTuna product photos</strong></td><td>PNG (transparent)</td><td>Multiple can sizes, 2000px+ width</td></tr>
             <tr><td>&#9744;</td><td><strong>La Valle product photos</strong></td><td>PNG (transparent)</td><td>Passata, San Marzano, Pomodorini bottles/cans</td></tr>
             <tr><td>&#9744;</td><td><strong>DESCO product photos</strong></td><td>PNG (transparent)</td><td>Industrial containers, bulk packaging</td></tr>
             <tr><td>&#9744;</td><td><strong>Hero background photo</strong></td><td>JPG (4K)</td><td>Food scene — canned goods, tomatoes, tuna, Mediterranean feel</td></tr>
