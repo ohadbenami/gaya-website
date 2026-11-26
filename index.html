@@ -134,7 +134,6 @@
 
         .nav__logo {
             height: 44px;
-            filter: brightness(10);
             transition: transform 0.3s;
         }
 
@@ -568,14 +567,6 @@
             opacity: 0.3;
             z-index: 0;
         }
-
-        /* MyTuna — Deep ocean blue */
-        .brand--mytuna {
-            background: linear-gradient(135deg, #0a1628 0%, #1a2744 50%, #0d1f3c 100%);
-        }
-
-        .brand--mytuna .brand__name { color: #4da8da; text-shadow: 3px 3px 0 rgba(0,0,0,0.3); }
-        .brand--mytuna .brand__image-bg { background: #4da8da; }
 
         /* La Valle — Rich Italian red */
         .brand--lavalle {
@@ -1013,7 +1004,6 @@
 
         .footer__logo {
             height: 40px;
-            filter: brightness(10);
             margin-bottom: 16px;
         }
 
@@ -1162,7 +1152,7 @@
 
     <!-- ═══ NAVIGATION ═══ -->
     <nav class="nav" id="nav">
-        <a href="#"><img src="images/gaya_logo.png" alt="GAYA FOODS" class="nav__logo"></a>
+        <a href="#"><img src="images/gaya_logo_dark.png" alt="GAYA FOODS" class="nav__logo"></a>
         <div class="nav__links">
             <a href="#home" class="nav__link">Home</a>
             <a href="#brands" class="nav__link">Brands</a>
@@ -1218,7 +1208,6 @@
             <div class="ticker__item"><span class="ticker__sep"></span>Supplying Goodness</div>
             <div class="ticker__item"><span class="ticker__sep"></span>Your Taste, Our Solutions</div>
             <div class="ticker__item"><span class="ticker__sep"></span>More Than 30 Customized Formulas</div>
-            <div class="ticker__item"><span class="ticker__sep"></span>MyTuna — Premium Kosher Tuna</div>
             <div class="ticker__item"><span class="ticker__sep"></span>La Valle — Italian Premium</div>
             <div class="ticker__item"><span class="ticker__sep"></span>DESCO — Industrial Grade</div>
             <div class="ticker__item"><span class="ticker__sep"></span>Landa • Badatz Beit Yosef • Eda Haredit</div>
@@ -1226,7 +1215,6 @@
             <div class="ticker__item"><span class="ticker__sep"></span>Supplying Goodness</div>
             <div class="ticker__item"><span class="ticker__sep"></span>Your Taste, Our Solutions</div>
             <div class="ticker__item"><span class="ticker__sep"></span>More Than 30 Customized Formulas</div>
-            <div class="ticker__item"><span class="ticker__sep"></span>MyTuna — Premium Kosher Tuna</div>
             <div class="ticker__item"><span class="ticker__sep"></span>La Valle — Italian Premium</div>
             <div class="ticker__item"><span class="ticker__sep"></span>DESCO — Industrial Grade</div>
             <div class="ticker__item"><span class="ticker__sep"></span>Landa • Badatz Beit Yosef • Eda Haredit</div>
@@ -1234,40 +1222,8 @@
         </div>
     </div>
 
-    <!-- ═══ MYTUNA ═══ -->
-    <section class="brand brand--mytuna chevron-section" id="brands">
-        <div class="brand__watermark">MYTUNA</div>
-        <div class="brand__inner">
-            <div class="reveal-left">
-                <div class="brand__label">Brand 01</div>
-                <h2 class="brand__name">MY<br>TUNA</h2>
-                <p class="brand__desc">Premium wild-caught tuna, crafted to the highest kosher standards. From pristine waters to your table — every can tells a story of quality you can taste.</p>
-                <div class="brand__tags">
-                    <span class="brand__tag">Wild Caught</span>
-                    <span class="brand__tag">Badatz Beit Yosef</span>
-                    <span class="brand__tag">Landa</span>
-                    <span class="brand__tag">Premium</span>
-                </div>
-                <a href="#" class="btn btn--primary">View Products</a>
-            </div>
-            <div class="brand__image-wrap reveal-right">
-                <div class="brand__image-bg"></div>
-                <img src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=600&q=80" alt="MyTuna Premium Kosher Tuna">
-            </div>
-        </div>
-    </section>
-
-        <!-- Chevron: MyTuna → La Valle (dark red bg) -->
-        <div class="chevron-down">
-            <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,0 L720,80 L1440,0 L1440,80 L0,80 Z" fill="#1a0a0a"/></svg>
-        </div>
-        <a href="#lavalle" class="chevron-arrow">
-            <svg viewBox="0 0 24 24"><polyline points="6,9 12,15 18,9"/></svg>
-        </a>
-    </section>
-
     <!-- ═══ LA VALLE ═══ -->
-    <section class="brand brand--lavalle chevron-section" id="lavalle">
+    <section class="brand brand--lavalle chevron-section" id="brands">
         <div class="brand__watermark">LAVALLE</div>
         <div class="brand__inner">
             <div class="brand__image-wrap reveal-left">
@@ -1275,7 +1231,7 @@
                 <img src="images/lavalle_passata.jpg" alt="La Valle Italian Tomatoes">
             </div>
             <div class="reveal-right">
-                <div class="brand__label">Brand 02</div>
+                <div class="brand__label">Brand 01</div>
                 <h2 class="brand__name">LA<br>VALLE</h2>
                 <p class="brand__desc">Authentic San Marzano-style tomatoes from volcanic soils of southern Italy. The gold standard for chefs who demand perfection in every dish.</p>
                 <div class="brand__tags">
@@ -1303,7 +1259,7 @@
         <div class="brand__watermark">DESCO</div>
         <div class="brand__inner">
             <div class="reveal-left">
-                <div class="brand__label">Brand 03</div>
+                <div class="brand__label">Brand 02</div>
                 <h2 class="brand__name">DESCO</h2>
                 <p class="brand__desc">Industrial-grade tomato products built for volume. Polpa, passata, and concentrates — the backbone of commercial kitchens across Israel.</p>
                 <div class="brand__tags">
@@ -1340,7 +1296,7 @@
                 <div class="stat__label">Active Customers</div>
             </div>
             <div class="stat reveal">
-                <div class="stat__number" data-count="3">3</div>
+                <div class="stat__number" data-count="2">2</div>
                 <div class="stat__label">Premium Brands</div>
             </div>
             <div class="stat reveal">
@@ -1448,7 +1404,7 @@
     <footer class="footer">
         <div class="footer__grid">
             <div>
-                <img src="images/gaya_logo.png" alt="Gaya Foods" class="footer__logo">
+                <img src="images/gaya_logo_dark.png" alt="Gaya Foods" class="footer__logo">
                 <p class="footer__brand-desc">Supplying Goodness since 2005. Premium Italian tomatoes, kosher tuna & specialty foods — imported with integrity. Your taste, our solutions.</p>
                 <div class="footer__social">
                     <a href="#">f</a>
@@ -1458,7 +1414,6 @@
             </div>
             <div>
                 <h4 class="footer__col-title">Products</h4>
-                <a href="#" class="footer__link">MyTuna</a>
                 <a href="#" class="footer__link">La Valle</a>
                 <a href="#" class="footer__link">DESCO</a>
                 <a href="#" class="footer__link">All Products</a>
